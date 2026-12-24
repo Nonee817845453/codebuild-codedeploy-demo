@@ -1,0 +1,30 @@
+
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Checking build environment"
+
+  pre_build:
+    commands:
+      - echo "Checking application files"
+      - test -f server
+      - test -f config.json
+      - test -f release.json
+      - test -f appspec.yml
+      - test -f scripts/stop.sh
+      - test -f scripts/install.sh
+      - test -f scripts/start.sh
+      - test -f scripts/validate.sh
+
+  build:
+    commands:
+      - echo "Preparing application package"
+      - chmod +x server
+      - chmod +x scripts/*.sh
+
+artifacts:
+  files:
+    - '**/*'
+  discard-paths: no
